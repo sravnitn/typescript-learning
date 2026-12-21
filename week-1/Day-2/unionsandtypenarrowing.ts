@@ -14,7 +14,7 @@ function printid(id:number|string){
         console.log(id.toFixed(2));
     }
 }
-console.log(printid(10));
-console.log(printid("sravani"));
+printid(10);
+printid("sravani");
 
 

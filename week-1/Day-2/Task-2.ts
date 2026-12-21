@@ -21,7 +21,7 @@ function areas(shape:Shape):number{
         return 0.5*shape.base*shape.height;
     }
     else if("side" in shape){
-        return shape.side**0.5;
+        return shape.side**2;
     }
     else{
         return shape.length*shape.breadth;

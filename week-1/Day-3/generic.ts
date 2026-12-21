@@ -6,12 +6,12 @@ console.log(add(10,20));
 
 
 //with generics
-function getmethod<T>(value:T):T{
+function getMethod<T>(value:T):T{
     return value;
 }
-console.log(getmethod<string>("Hello"));
-console.log(getmethod<number>(20));
-console.log(getmethod<boolean>(true));
+console.log(getMethod<string>("Hello"));
+console.log(getMethod<number>(20));
+console.log(getMethod<boolean>(true));
 
 
 function adds<T>(a:T,b:T):T[]{
@@ -35,17 +35,17 @@ console.log(r1);
 
 
 //using interfaces
-interface maindata<T>{
+interface MainData<T>{
     data:T;
     nameofissue:string;
     id:number;
 };
-const user1data:maindata<string>={
+const user1data:MainData<string>={
     data:"sravani",
     nameofissue:"issue cleared",
     id:200
 };
-const user2data:maindata<boolean>={
+const user2data:MainData<boolean>={
     data:false,
     nameofissue:"not cleared",
     id:504

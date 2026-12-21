@@ -17,13 +17,13 @@ console.log(Rahul.age);
 //-------------------------------------------------------------------------------------------------------------------------------------------
 
 
-interface User { //interface is also for defining the structure of obj but it can merge with other interfaces or can be extended 
+interface Users { //interface is also for defining the structure of obj but it can merge with other interfaces or can be extended 
     name: string;
     age: number;
     email?: string;
 };
 
-const Sid: User = {
+const Sid: Users = {
     name: "Sid",
     age: 25,
     email: "sid@gmail.com"
@@ -40,8 +40,8 @@ type guest2={
 
     pwd:string;
 };
-type admins=guest1 & guest2;
-const Mainadmin: admins = {
+type Admins=guest1 & guest2;
+const Mainadmin: Admins = {
     name: "Mainadmin",
     pwd: "admin123"
 };
