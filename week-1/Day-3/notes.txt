@@ -1,0 +1,86 @@
+The Day-3 covers the Generics,Utility types,Promises,async/await,Error-handling concepts
+
+1.Generics: 
+
+Why generics?
+
+(i)Code reusability:- write one function for multiple data types
+(ii)Type safety:- prevent unexpected data types
+(iii)Flexibility:- create reuasable APIs,components,services
+
+
+2.Utility Types: They are built in typescript that helps us transform existing types into new types
+
+There are many:
+
+1.Partial<T>
+2.Required<T>
+3.Readonly<T>
+4.Pick<T,K>
+5.Omit<T,K>          removes specific props from an existing type
+6.Record<K,T>        creates an obj type with specific keys and a common value type
+7.Exclude<T,U>       removes types from union
+8.Extract<T,U>       selects matching types from a union
+9.Non-nullable<T>    removes null and undefined from a type
+10.ReturnType<T>     extracts the return type of a function
+11.Parameters<T>     extracts the parameter types of a fn as a tuple
+12.Awaited<T>        extracts the resolved type of a Promises
+
+
+
+3.Error-handling:  It relies on narrowing unknown caught exceptions.To handle we use try,catch,finally
+                   here it have custom error classes
+                   there is a concept of error handling with async/await
+                   we have a type-safe error handling
+
+
+
+4.Promises,Async/await:
+
+(i) Sync: Code executes one line after another.Each operation waits for prev operation to finish and execution happens in order
+          console.log('a');
+          console.log('b');
+          console.log('c');    //output:a
+                                        b
+                                        c
+                                        
+
+(ii)  Async: It allows an operation to start without blocking the execution of the remaining code.There are some methods for taking too time
+             1.calling another API services
+             2.searching the data in db
+           console.log('a');
+           setTimeout(()=>{
+            console.log('b') //callibg the variable gave us response after 5 sec
+           },2000);
+           console.log('c');            //output:a
+                                                 c
+                                                 b
+
+
+(iii)  Promises:  At a particular point i am not having result but after sometime i will return the result(it may available in future).It is called typescript object
+                  It have 3 states:
+                                   1.Pending  --> Once promise is initiated then its called pending
+                                   2.Fulfilled  --> If any prms have issue it cant fulfill, to fulfill use catch(.then) to handle the successful result.
+                                   3.Rejected   --> when async operation fails. we use .catch() to handle the error
+
+
+    Working of promise: 
+
+    Our file   ------------------> Other services  
+                initiates api end
+                point
+
+
+fetch:  to call endpoint(which it returns the promise)
+
+
+-----------------------------------------------------
+|S.no| API Status    | Promise state | How we handle |
+------------------------------------------------------ 
+  1.| call initiate | Pending       |  --            |
+  2.| return data   | fulfill       | .then          |
+  3.| throws error  | rejected      | .catch         |
+------------------------------------------------------
+* Async,await can code much easier  and it does promise handling
+* In async/await it have less code
+
