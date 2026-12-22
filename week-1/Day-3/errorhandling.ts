@@ -3,11 +3,11 @@ try{
     let a=10;
     let b=0;
     if(b===0){
-        throw new Error("Division by zero is not allowed");
+        throw new ArithmeticError("Division by zero is not allowed");
     }
     console.log(a/b);
 } catch (error) {
-    console.log("There was some error");
+    console.error("There was some error");
 }
 finally{
     console.log("this finally block will always execute");
