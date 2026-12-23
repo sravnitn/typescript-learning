@@ -7,7 +7,7 @@ console.log(users);
 users.then(apiResult=>{
     console.log("endpoint promise is fulfilled");
     console.log(apiResult);
-    if (!apiResult.ok) {
+    if (!apiResult.ok) {  //the ok check property is used
             throw new Error("Failed to fetch data");
         }
     const originaldata=apiResult.json(); // it returns another prms

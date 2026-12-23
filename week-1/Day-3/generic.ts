@@ -13,13 +13,12 @@ console.log(getMethod<string>("Hello"));
 console.log(getMethod<number>(20));
 console.log(getMethod<boolean>(true));
 
-
-function adds<T>(a:T,b:T):T[]{
+function display<T>(a:T,b:T):T[]{
     return [a,b];
 }
-console.log(adds<number>(1,2));
-console.log(adds<string>("hi","sravani"));
-console.log(adds<boolean>(false,true));
+console.log(display<number>(1,2));
+console.log(display<string>("hi","sravani"));
+console.log(display<boolean>(false,true));
 
 
 // at a time using multiple generics
@@ -39,7 +38,7 @@ interface MainData<T>{
     data:T;
     nameofissue:string;
     id:number;
-};
+}
 const user1data:MainData<string>={
     data:"sravani",
     nameofissue:"issue cleared",
