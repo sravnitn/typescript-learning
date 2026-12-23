@@ -22,6 +22,7 @@ const votingAge:number[]=[15,18,13,21,24,33];
 const eligibleVoters=votingAge.filter(age=> age>=18);
 console.log(eligibleVoters);
 
+
 //using objects
 type Users={
     name:string;

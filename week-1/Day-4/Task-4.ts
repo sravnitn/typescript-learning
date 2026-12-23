@@ -81,3 +81,30 @@ function commonElements(a:number[],b:number[]):number[]{
     return [...new Set(b.filter(n=>set.has(n)))];
 }
 console.log(commonElements([1,2,3,4],[3,4,5,6]));
+
+
+
+// 9.searching of element
+function search(arr: number[],target: number): boolean {
+    for (const num of arr) {
+        if (num === target) {
+            return true;
+        }
+    }
+   return false;
+}
+console.log(search([10, 20, 30], 20));
+
+
+// 10.two sum
+function twoSum(arr: number[], target: number): number[] {
+    for (let i = 0; i < arr.length; i++) {
+        for (let j = i + 1; j < arr.length; j++) {
+            if (arr[i] + arr[j] === target) {
+                return [i, j];
+            }
+        }
+    }
+    return [];
+}
+console.log(twoSum([2, 7, 11, 15], 9));
