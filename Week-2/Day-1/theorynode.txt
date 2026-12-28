@@ -1,0 +1,43 @@
+1.Node.js:  It is a runtime environment where actually runs the code inside computer or server and give access to the FS,OS paths,N/W
+          It is single threaded and non-blocking.Node doesnt wait for any others
+          Runs JS outside the browser 
+          It is built on V8(same engine inside chrome) engine
+          It have some backend super powers (ex: files,run servers,Talks to db,built CLI tools)
+          It is not a framework or language
+
+npm (Node Package Manager) — It’s the default package manager for Node.js, used to install, manage, and share JavaScript code 
+                             packages
+
+
+Why Node.js??
+
+Q: Basically if we take application it may have frontend with JS and most of the backend code be like some other lang like java,php,python 
+but coming to the here both frontend and backend deals with JS mostly uses the node environment.
+It is great for chat apps,APIs,real time apps. Here servers cant wait for any others it continuosly does the work according to the requests 
+
+
+
+2.Modules::  Modules are nothing but reusable code where it provides specific functionality in node.js we can create module,organise using the
+           module.exports
+
+        
+(i) Built-in(core) modules: These are the by-default modules 
+                            Ex: 1.HTTP
+                                2.FS(filesystem)
+                                3.path
+                                4.OS
+
+(ii) Local modules: Those are created by the locally in node.js application
+
+(iii)  Third-party modules: These are the modules that are available online using node package manager(npm)
+                           Ex: npm install express
+                               npm install mongoose
+
+
+In the node modules we have the third-party modules which we can install through npm
+
+
+
+3.Environment Variables: Those values are stored outside of JS code that application can access while running 
+                     Ex: we have created .env file where i have some confidential info about the db so that im accessing into the config.js
+                     for backend code whenever we need connection to the db that .env file will access
