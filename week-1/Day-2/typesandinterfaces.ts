@@ -3,7 +3,7 @@ type User = { //type is for defining the structure and what should be type of ob
     name: string;
     age: number;
     email?: string; //optional
-};
+};                                                               
 
 const Rahul: User = { // const for assigning
     name: "Rahul",
@@ -21,7 +21,7 @@ interface Users { //interface is also for defining the structure of obj but it c
     name: string;
     age: number;
     email?: string;
-};
+}
 
 const Sid: Users = {
     name: "Sid",
@@ -52,10 +52,10 @@ console.log(Mainadmin); //{ name: 'Mainadmin', pwd: 'admin123' }
 
 interface Person {
     name: string;
-};
+}
 interface Employee extends Person {
     salary: number;
-};
+}
 const employee: Employee = {
     name: "Doe",
     salary: 50000

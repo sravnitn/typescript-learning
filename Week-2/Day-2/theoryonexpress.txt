@@ -1,0 +1,183 @@
+
+
+1.Express.js:    It help us build backend server easily using node.js where backend server needs 
+               (i)   Recieve requests
+               (ii)  Understand what the user wants
+               (iii) Perform the request operation
+               (iv)  Send a response
+
+
+Why Express.js??
+
+Q: Node.js already allows us to create servers but using plain node.js,handling different URL's,requests,responses requires more manual
+   work . So express.js makes this much easier and better than node.js
+ 
+
+ with express: app.get("/products",(req,res)=>{
+    res.send("All products");
+ })  //here express handles the routing for code
+
+ without express it have more lines of code 
+
+ app.use(express.json());-->now express can parse incoming JSON
+
+
+----------------------------------------------------------------------------------------------------------------------------------
+
+2.REST API's: It stands for Representational State Tranfer.It is an architectural style for designing APIs that communicate over HTTP.
+              Through that we can design APIs with set of rules 
+              A REST API exposes resources through URLs & uses HTTP methods to perform operations on them
+              
+              Here resources are nothing but users,products,orders,students,employees..etc
+
+              Ex: Your frontend needs to communicate with backend it might ask
+                (i) Give me all products                  (iv) Update the product 5
+                (ii) Give me all prod numbers               
+                (iii) Create a new product
+                                  
+              Here instead of creating 5 servers we can use the concept of API
+
+HTTP Methods:
+             (i)  GET: Getting all details of users
+             (ii) POST: Creating the new user
+             (iii) PUT: Replacing the entire user details
+             (iv) PATCH: Update one detail in user's record
+             (v) DELETE: Removing the user
+
+
+-------------------------------------------------------------------------------------------------------------------------------------
+
+3.Routes : A route tells the express what to do when a particular HTTP request arrives at a particular URL
+
+           Basic syntax: app.get("/prods",(req,res)=>{
+            res.send("Here all prod details display in postman");
+           }); 
+                app:express server
+                get:HTTP get() request
+                "/prods":URL path
+            
+            So,here we dont need to create a seperate route for every prod
+
+
+            PROPERTY                                  USED FOR                                   EXAMPLE
+           
+        1. req.params                              URL parameters                               /users/10
+        2. req.query                               Query parameters                             /users?age=20
+        3. req.body                                Data sent in req body                        JSON containing user details
+
+        for request bodies we need middleware 
+
+
+------------------------------------------------------------------------------------------------------------------------------------
+
+4.Middleware:  It is a function executes between recieving a request and sending a response(mainly it reduces hacking)
+
+               Ex: Whenever someone requests your API,you have to check:
+                   (i) Check whether someone requests is coming(process the requests)
+                   (ii) Check whether the data is valid(checking the data validation)
+                   (iii) Check whether the user is authenticated(ensures safe delivery) 
+                   (iv) Log the requested URL & HTTP method
+                   (v)  Helps for error handling
+
+
+                                           ------------------------------
+            System A                       |        Middleware          |                 System B
+                                           ------------------------------
+                                        (Intelligent common layer btw FE & BE)
+     
+     Without middleware Frontend directly hits to the Backend (which may causes hacking)
+
+    Syntax:   const myMiddleWare=(req,res,next)=>{
+               //code
+    }
+    next()  means it allows the request to continue to the next middleware or route handler
+    If middleware sends a response without calling next() ,the request processing may stops
+
+   Types of Middleware in express:
+
+            Type                                      Purpose                                           Example
+
+ 1. Application level                        Used across for application purpose                        app.use()
+ 2. Router level                             Used for specific routes                                   router.use()
+ 3. Built-in                                 Provided by express                                        express.json()
+ 4. CORS                                     Installed seperately                                       CORS
+ 5. Error-handling                           Handles application errors                                 (err,req,res,next)
+
+
+Flow Chart:                          
+                                       Client/postman(Sends http like get,put)
+                                                  |
+                                       Express recieve the request
+                                                  |
+                                       Middleware(checks,validates or logs the request)
+                                                  |
+                                       Route(executes the required operation)
+                                                  |
+                                       Response(Returns data or an error) 
+
+
+Middleware CORS: It stands for Cross-Origin Resource Sharing browser security rule that blocks JavaScript from calling APIs 
+                 on other origins 
+
+                Ex: When browser blocks request to Domain A then CORS middleware server says ,hey i trust this app pls 
+                    allow the request
+
+-------------------------------------------------------------------------------------------------------------------------------------
+
+5.HTTP Status Codes: HTTP status codes are 3-digit numbers returned by a web server to indicate the result of a 
+                     client's request.
+
+
+            Category              Meaning
+
+            1.  100                continue
+                101                switching protocols
+                102                processing                                  These 1xx are informational
+                103                early hints
+                               
+
+
+            2.  200                OK
+                201                created
+                202                accepted
+                203                non-authoritative info                      These are 2xx success
+                204                no content
+                205                reset content
+                206                partial content
+
+
+            3.  300                multiple choices
+                301                moved permanently
+                302                found
+                303                see other                                     These are 3xx redirectional
+                304                not modified
+                307                temporary redirect
+                308                permanent redirect
+
+
+            4.  400                bad request
+                401                unauthorized
+                402                payment required
+                403                forbidden
+                404                not found                                     These are 4xx client errors
+                405                method not allowed
+                406                not acceptable
+                408                request timeout 
+                409                conflict
+                410                gone
+                413                content too large
+                415                unsupported media type
+                418                im a teapot
+                422                unprocessable content
+                429                too many requests
+
+            
+            5.  500                internal server error
+                501                not implemented
+                502                bad gateway
+                503                service unavailable
+                504                gateway timeout                               These are 5xx server errors
+                505                http version not supported
+                507                insufficient storage
+                508                loop detection
+                511                network authentication required

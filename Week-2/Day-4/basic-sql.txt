@@ -1,0 +1,355 @@
+#showing databases
+
+ show databases;
+ o/p:
++--------------------+
+| Database           |
++--------------------+
+| company            |
+| information_schema |
+| mysql              |
+| performance_schema |
+| sys                |
++--------------------+
+
+#creating databases
+
+>create database employees;
+>show databases;
+o/p:
++--------------------+
+| Database           |
++--------------------+
+| company            |
+| employees          |
+| information_schema |
+| mysql              |
+| performance_schema |
+| sys                |
++--------------------+
+
+#using databases
+
+> use employees;
+o/p:
+Database changed
+
+> select database();
+o/p:
++------------+
+| database() |
++------------+
+| employees  |
++------------+
+
+#creating tables 
+> create table members(
+    -> mem_id int primary key,
+    -> mem_name varchar(100),
+    -> mem_dept varchar(100),
+    -> mem_salary decimal(10,2)
+    -> );
+
+#inserting values
+>insert into members
+    -> (mem_id,mem_name,mem_dept,mem_salary)
+    -> values
+    -> (101,'varsh','MBA',23000),
+    -> (102,'harsh','EEE',30000),
+    -> (103,'sandy','CSE',40000),
+    -> (104,'john','IT',65000),
+    -> (105,'ben','CA',34000);
+
+ >select * from members;
+
+ o/p: 
+ +--------+----------+----------+------------+
+| mem_id | mem_name | mem_dept | mem_salary |
++--------+----------+----------+------------+
+|    101 | varsh    | MBA      |   23000.00 |
+|    102 | harsh    | EEE      |   30000.00 |
+|    103 | sandy    | CSE      |   40000.00 |
+|    104 | john     | IT       |   65000.00 |
+|    105 | ben      | CA       |   34000.00 |
++--------+----------+----------+------------+
+
+
+
+
+>select * from members
+     where mem_salary>30000;
+
+o/p:
++--------+----------+----------+------------+
+| mem_id | mem_name | mem_dept | mem_salary |
++--------+----------+----------+------------+
+|    103 | sandy    | CSE      |   40000.00 |
+|    104 | john     | IT       |   65000.00 |
+|    105 | ben      | CA       |   34000.00 |
++--------+----------+----------+------------+
+
+
+
+>select * from members
+    order by mem_salary;
+o/p:
++--------+----------+----------+------------+
+| mem_id | mem_name | mem_dept | mem_salary |
++--------+----------+----------+------------+
+|    101 | varsh    | MBA      |   23000.00 |
+|    102 | harsh    | EEE      |   30000.00 |
+|    105 | ben      | CA       |   34000.00 |
+|    103 | sandy    | CSE      |   40000.00 |
+|    104 | john     | IT       |   65000.00 |
++--------+----------+----------+------------+
+
+
+> select mem_id from members
+     where mem_id is not null;
+o/p:
++--------+
+| mem_id |
++--------+
+|    101 |
+|    102 |
+|    103 |
+|    104 |
+|    105 |
++--------+
+
+
+>update members
+     set mem_dept='IPS',mem_salary=100000
+     where mem_id=4;
+>select * from members;
+o/p:
++--------+----------+----------+------------+
+| mem_id | mem_name | mem_dept | mem_salary |
++--------+----------+----------+------------+
+|    101 | varsh    | MBA      |   23000.00 |
+|    102 | harsh    | EEE      |   30000.00 |
+|    103 | sandy    | CSE      |   40000.00 |
+|    104 | john     | IPS      |  100000.00 |
+|    105 | ben      | CA       |   34000.00 |
++--------+----------+----------+------------+
+
+
+>delete from members where mem_id=103;
+>select * from members;
+o/p:
++--------+----------+----------+------------+
+| mem_id | mem_name | mem_dept | mem_salary |
++--------+----------+----------+------------+
+|    101 | varsh    | MBA      |   23000.00 |
+|    102 | harsh    | EEE      |   30000.00 |
+|    104 | john     | IPS      |  100000.00 |
+|    105 | ben      | CA       |   34000.00 |
++--------+----------+----------+------------+
+
+
+
+> insert into members
+    values(106,'srav','IT',35000);
+> select * from members;
+o/p:
++--------+----------+----------+------------+
+| mem_id | mem_name | mem_dept | mem_salary |
++--------+----------+----------+------------+
+|    101 | varsh    | MBA      |   23000.00 |
+|    102 | harsh    | EEE      |   30000.00 |
+|    104 | john     | IPS      |  100000.00 |
+|    105 | ben      | CA       |   34000.00 |
+|    106 | srav     | IT       |   35000.00 |
++--------+----------+----------+------------+
+
+
+
+>select * from members
+     limit 3;
+o/p:
++--------+----------+----------+------------+
+| mem_id | mem_name | mem_dept | mem_salary |
++--------+----------+----------+------------+
+|    101 | varsh    | MBA      |   23000.00 |
+|    102 | harsh    | EEE      |   30000.00 |
+|    104 | john     | IPS      |  100000.00 |
++--------+----------+----------+------------+
+
+
+>select sum(mem_salary)
+     from members;
+o/p:
++-----------------+
+| sum(mem_salary) |
++-----------------+
+|       222000.00 |
++-----------------+
+
+> select mem_name from members
+     where mem_name like 's%';
+o/p:
++----------+
+| mem_name |
++----------+
+| srav     |
++----------+
+
+
+> select * from members
+     where mem_dept in('IT');
+o/p:
++--------+----------+----------+------------+
+| mem_id | mem_name | mem_dept | mem_salary |
++--------+----------+----------+------------+
+|    106 | srav     | IT       |   35000.00 |
++--------+----------+----------+------------+
+
+
+>select mem_id as id,mem_name as name from members;
+o/p:
++-----+-------+
+| id  | name  |
++-----+-------+
+| 101 | varsh |
+| 102 | harsh |
+| 104 | john  |
+| 105 | ben   |
+| 106 | srav  |
++-----+-------+
+
+
+#working on joins
+
+> create table customers(
+    cust_id int primary key,
+     cust_name varchar(100)
+     );
+
+> create table orders(
+     ord_id int primary key,
+     cust_id int,
+     item varchar(100),
+     foreign key (cust_id) references customers(cust_id)
+     );
+
+#here created customers and orders tables
+
+
+#inserting values into customers table
+
+>insert into customers values
+     (1,"ravi"),
+     (2,"sony"),
+     (3,"kiran"),
+     (4,"doe");
+>select * from customers;
+o/p:
++---------+-----------+
+| cust_id | cust_name |
++---------+-----------+
+|       1 | ravi      |
+|       2 | sony      |
+|       3 | kiran     |
+|       4 | doe       |
++---------+-----------+
+
+
+#inserting values into orders table
+
+>insert into orders values
+     (101,1,"laptop"),
+     (102,2,"mouse"),
+     (103,3,"desktop"),
+     (104,4,"keyboard");
+ >select * from orders;
+ o/p:
++--------+---------+----------+
+| ord_id | cust_id | item     |
++--------+---------+----------+
+|    101 |       1 | laptop   |
+|    102 |       1 | mouse    |
+|    103 |       3 | desktop  |
+|    104 |       4 | keyboard |
++--------+---------+----------+
+
+
+#creating joins
+
+>select customers.cust_id,customers.cust_name,orders.ord_id
+     from customers
+     join orders
+     on customers.cust_id=orders.cust_id;
+o/p:
++---------+-----------+--------+
+| cust_id | cust_name | ord_id |
++---------+-----------+--------+
+|       1 | ravi      |    101 |
+|       2 | sony      |    102 |
+|       3 | kiran     |    103 |
+|       4 | doe       |    104 |
++---------+-----------+--------+
+
+
+#left join
+
+> select customers.cust_id,customers.cust_name,orders.ord_id
+      from customers
+     left join orders
+      on customers.cust_id=orders.cust_id;
+o/p:
++---------+-----------+--------+
+| cust_id | cust_name | ord_id |
++---------+-----------+--------+
+|       1 | ravi      |    101 |
+|       1 | ravi      |    102 |
+|       2 | sony      |   NULL |
+|       3 | kiran     |    103 |
+|       4 | doe       |    104 |
++---------+-----------+--------+
+
+
+#right join
+
+>select customers.cust_id,customers.cust_name,orders.ord_id
+      from customers
+     right join orders
+      on customers.cust_id=orders.cust_id;
+o/p:
++---------+-----------+--------+
+| cust_id | cust_name | ord_id |
++---------+-----------+--------+
+|       1 | ravi      |    101 |
+|       1 | ravi      |    102 |
+|       3 | kiran     |    103 |
+|       4 | doe       |    104 |
++---------+-----------+--------+
+
+
+#full outer join
+
+>select c.cust_id, c.cust_name, o.ord_id, o.item
+    from customers c
+    left join orders o
+    on c.cust_id = o.cust_id
+    union
+     select c.cust_id, c.cust_name, o.ord_id, o.item
+     from customers c
+     right join orders o
+     on c.cust_id = o.cust_id;
+o/p:
++---------+-----------+--------+----------+
+| cust_id | cust_name | ord_id | item     |
++---------+-----------+--------+----------+
+|       1 | ravi      |    101 | laptop   |
+|       1 | ravi      |    102 | mouse    |
+|       2 | sony      |   NULL | NULL     |
+|       3 | kiran     |    103 | desktop  |
+|       4 | doe       |    104 | keyboard |
++---------+-----------+--------+----------+
+
+
+
+
+
+
+
